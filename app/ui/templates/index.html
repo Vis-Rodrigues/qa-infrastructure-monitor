@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QA Infrastructure Monitor</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><img class="brand-logo" src="/static/logo.svg" alt="QA Infrastructure Monitor"><div><strong>QA Infrastructure</strong><small>MONITOR</small></div></div>
+    <nav>
+      <a class="active" href="#dashboard">Dashboard</a>
+      <a href="#discovery">Discovery &amp; Inventory</a>
+      <a href="#recipes">Recipe Validation</a>
+      <a href="#monitoring">Monitoring</a>
+      <a href="#reports">Reports</a>
+      <a href="#settings">Settings</a>
+    </nav>
+    <div class="sidebar-foot">Execução local · Somente leitura</div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div><span class="eyebrow">PLATAFORMA DE QUALIDADE</span><h1>Dashboard</h1><p>Visão geral do ambiente e das execuções locais.</p></div>
+      <span class="status-pill"><i></i> Aplicação online</span>
+    </header>
+
+    <section class="welcome panel">
+      <div><span class="eyebrow light">QA INFRASTRUCTURE MONITOR</span><h2>Visibilidade da infraestrutura.<br>Confiança nos testes.</h2>
+      <p>Discovery Kubernetes funcional: inventário de namespaces, workloads, Pods, serviços, storage, HPA, eventos e métricas atuais quando disponíveis.</p></div>
+      <div class="welcome-symbol">Q</div>
+    </section>
+
+    <section class="section-head"><div><h2>Visão geral</h2><p>Indicadores serão preenchidos conforme os coletores forem integrados.</p></div></section>
+    <section class="stats">
+      <article class="stat"><span>Clusters descobertos</span><strong>—</strong><small>Inventário gerado pelo Discovery</small></article>
+      <article class="stat"><span>Recursos inventariados</span><strong id="cluster-count">—</strong><small>Inventário gerado pelo Discovery</small></article>
+      <article class="stat"><span>Execuções registradas</span><strong id="execution-count">0</strong><small>Histórico local em arquivos</small></article>
+      <article class="stat"><span>Ocorrências ativas</span><strong>—</strong><small>Aguardando analisadores</small></article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel">
+        <div class="panel-heading"><div><h2>Iniciar uma atividade</h2><p>Registre uma execução local.</p></div></div>
+        <label for="activity-name">Nome</label><input id="activity-name" value="Discovery inicial">
+        <label for="activity-type">Tipo de atividade</label>
+        <select id="activity-type"><option value="discovery">Discovery &amp; Inventory</option><option value="monitoring">Monitoramento</option><option value="recipe_validation">Validação de receita</option></select>
+        <label for="activity-env">Ambiente</label><input id="activity-env" value="QA">
+        <button id="create-execution">Registrar execução</button>
+        <p class="helper" id="action-message">Discovery executa a leitura do contexto Kubernetes configurado no kubeconfig. As demais atividades ainda são apenas registradas.</p>
+      </article>
+      <article class="panel">
+        <div class="panel-heading"><div><h2>Últimas execuções</h2><p>Histórico persistido em JSON.</p></div><button class="button-secondary" id="refresh">Atualizar</button></div>
+        <div id="execution-list" class="execution-list"><div class="empty">Nenhuma execução registrada.</div></div>
+      </article>
+    </section>
+
+    <section class="notice"><strong>Próxima etapa:</strong> conectar os coletores reais de Kubernetes e AWS, mantendo as permissões de infraestrutura somente leitura.</section>
+    <footer>QA Infrastructure Monitor <span>Fundação técnica · v0.1.0</span></footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

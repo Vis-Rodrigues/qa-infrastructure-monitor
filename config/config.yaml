@@ -1,0 +1,47 @@
+application:
+  name: "QA Infrastructure Monitor"
+  environment: "local"
+  timezone: "America/Sao_Paulo"
+
+storage:
+  mode: "files"
+  data_directory: "data"
+  executions_directory: "executions"
+  discovery_directory: "discovery"
+  reports_directory: "reports"
+  config_directory: "config"
+
+execution:
+  mode: "local"
+  allow_scheduling: false
+  max_parallel_collectors: 4
+
+discovery:
+  enabled: true
+  kubernetes:
+    enabled: true
+    contexts: []
+    namespaces: []
+  aws:
+    enabled: true
+    profiles: []
+    regions: ["sa-east-1"]
+    services: ["sqs", "redis", "rds", "aurora", "dynamodb", "s3"]
+
+monitoring:
+  enabled: true
+  default_interval_seconds: 30
+
+publication:
+  enabled: false
+  github:
+    owner: ""
+    repository: ""
+    branch: "main"
+    base_path: ""
+    authentication: "environment"
+
+security:
+  read_only_infrastructure: true
+  mask_secrets_in_logs: true
+  max_log_payload_kb: 256
